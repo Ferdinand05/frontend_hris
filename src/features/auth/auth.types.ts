@@ -1,3 +1,5 @@
+export type { ApiEnvelope, ApiErrorResponse } from '@/api/types'
+
 export interface User {
   id: number
   name: string
@@ -5,6 +7,11 @@ export interface User {
   role: string
   is_active: boolean
   last_login_at: string | null
+  employee?: {
+    id: string
+    employee_number: string
+    full_name: string
+  }
 }
 
 export interface LoginRequest {
@@ -16,13 +23,4 @@ export interface AuthTokenResource {
   token: string
   token_type: 'Bearer'
   user: User
-}
-
-export interface ApiEnvelope<T> {
-  data: T
-}
-
-export interface ApiErrorResponse {
-  message: string
-  errors?: Record<string, string[]>
 }
